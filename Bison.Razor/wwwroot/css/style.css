@@ -129,7 +129,9 @@ div.page div.followstatus {
   font-size: 13px;
 }
 
-div.page ul.observations {
+div.page ul.observations,
+div.page ul.comments,
+div.page ul.proposals {
   list-style: none;
   margin: 0;
   padding: 0;
@@ -139,7 +141,8 @@ div.page ul.observations li {
   margin: 10px 0;
   padding: 5px;
   background: #F0FAF9;
-  border: 1px solid #DBF3F1;
+  
+  border: 1px solid #cc6e6e;
   border-radius: 2px;
   -moz-border-radius: 5px;
   -webkit-border-radius: 5px;
@@ -149,6 +152,10 @@ div.page ul.observations li {
 
 div.page ul.observations p {
   margin: 0;
+}
+
+div.page ul.comments p, div.page ul.proposals p {
+  margin: 1px;
 }
 
 div.page ul.observations li img {
@@ -399,4 +406,70 @@ div.page div.observationbox textarea {
 .achievement img.completionist-image {
     height: 110px;
     object-fit: contain;
+}
+
+.observationImg {
+  border-radius: 40px;
+}
+
+.observationImg:hover {
+    transform: scale(1.10);
+}
+
+.observation {
+    margin: 10px 0;
+    padding: 10px;
+    background: #F0FAF9;
+    border: 1px solid #DBF3F1;
+    border-radius: 5px;
+    min-height: 48px;
+    display: flow-root;
+    transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.observation:hover {
+    border-color: #7abfba;
+    box-shadow: 0 10px 25px rgba(180, 35, 35, 0.45);
+    transform: scale(1.02);
+}
+
+.view-observation {
+  display: inline-block;
+  color: #571010;
+  background-color:#e7bcbc;
+  font-weight: bold;
+  text-decoration: none;
+  border: 1px solid #cc6e6e;
+  padding: 2px 5px;
+  border-radius: 4px;
+  margin-top: 5px;
+}
+
+.view-observation:hover {
+  background-color: #cc6e6e;
+  border-color: #571010;
+}
+
+.about-me {
+  padding: 15px 20px;
+  border: 1px solid #cc6e6e;
+  border-radius: 8px;
+  background-color: #F0FAF9;
+  margin-bottom: 25px;
+}
+
+.about-me-section {
+  margin: 10px 0;
+  padding: 10px;
+  background: #F0FAF9;
+  border: 1px solid #cc6e6e;
+  border-radius: 5px;
+  min-height: 48px;
+  display: flow-root;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.about-me-section:hover {
+  box-shadow: 0 10px 25px rgba(180, 35, 35, 0.45);
+  transform: scale(1.05);
 }

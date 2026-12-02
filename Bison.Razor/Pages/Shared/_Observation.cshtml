@@ -7,12 +7,12 @@
     var isOwner = !string.IsNullOrEmpty(authorEmail)
                   && authorEmail == Model.AuthorEmail;
 }
-
-<li>
+<li class="observation">
     @if (!string.IsNullOrEmpty(Model.PicturePath))
     {
         <img src="@Model.PicturePath"
-             alt="Observation picture" />
+             alt="Observation picture"
+             class="observationImg" />
 
         <p>License: @Model.PictureLicense</p>
     }
@@ -25,7 +25,7 @@
         <small>&mdash; @Model.Timestamp</small>
     </p>
 
-    <a href="/ob/@Model.Id">View observation</a>
+    <a href="/ob/@Model.Id" class="view-observation">View observation</a>
 
     @if (isOwner && string.IsNullOrEmpty(Model.PicturePath))
     {
