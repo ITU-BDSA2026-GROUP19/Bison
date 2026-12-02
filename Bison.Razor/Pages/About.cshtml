@@ -40,9 +40,11 @@
         </form>
     </div>
 
-    <h3>Personal Information</h3>
-    <p><strong>Name:</strong> @User.Identity.Name</p>
-    <p><strong>Email:</strong> @User.FindFirst(System.Security.Claims.ClaimTypes.Email)?.Value</p>
+    <div class="about-me">
+        <h3>Personal Information</h3>
+        <p><strong>Name:</strong> <a href="/@User.Identity.Name">@User.Identity.Name</a></p>
+        <p><strong>Email:</strong> @User.FindFirst(System.Security.Claims.ClaimTypes.Email)?.Value</p>
+    </div>
 
     <h3>My Observations</h3>
 @if (Model.Observations.Any())
@@ -59,45 +61,49 @@
         <em>You have made no Observations so far.</em>
     }
 
-    <h3>My Comments</h3>
+        <h3>My Comments</h3>
 
-    @if (Model.Comments.Any())
-    {
-        <ul id="commentList" class="comments">
-            @foreach (var comment in Model.Comments)
-            {
-                <li>
-                    <strong>@comment.Author</strong>
-                    <p>@comment.Message</p>
-                    <small>@comment.Timestamp</small>
-                </li>
-            }
-        </ul>
-    }
-    else
-    {
-        <em>You have made no Comments so far.</em>
-    }
+        @if (Model.Comments.Any())
+        {
+            <ul id="commentList" class="comments">
+                @foreach (var comment in Model.Comments)
+                {
+                    <li class="about-me-section">
+                        <strong>
+                            <a href="/@comment.Author">@comment.Author</a>
+                        </strong>
+                        <p>@comment.Message</p>
+                        <small>@comment.Timestamp</small>
+                    </li>
+                }
+            </ul>
+        }
+        else
+        {
+            <em>You have made no Comments so far.</em>
+        }
 
-    <h3>My Proposals</h3>
+        <h3>My Proposals</h3>
 
-    @if (Model.Proposals.Any())
-    {
-        <ul id="proposalList" class="proposals">
-            @foreach (var proposal in Model.Proposals)
-            {
-                <li>
-                    <strong>@proposal.Author</strong>
-                    <p>@proposal.TaxonName</p>
-                    <small>@proposal.Timestamp</small>
-                </li>
-            }
-        </ul>
-    }
-    else
-    {
-        <em>You have made no Proposals so far.</em>
-    }
+        @if (Model.Proposals.Any())
+        {
+            <ul id="proposalList" class="proposals">
+                @foreach (var proposal in Model.Proposals)
+                {
+                    <li class="about-me-section">
+                        <strong>
+                            <a href="/@proposal.Author">@proposal.Author</a>
+                        </strong>
+                        <p>@proposal.TaxonName</p>
+                        <small>@proposal.Timestamp</small>
+                    </li>
+                }
+            </ul>
+        }
+        else
+        {
+            <em>You have made no Proposals so far.</em>
+        }
 </div>
 
 @if (Model.CurrentPage > 1)

@@ -1,10 +1,11 @@
 @page "/ob/{id:int?}"
 @model Bison.Razor.Pages.ObservationModel
 
+<div class="about-me">
 <h2>Observation @Model.Observation.Id</h2>
 
 <p>
-    <strong>@Model.Observation.Author</strong>: @Model.Observation.Message
+    <strong><a href="/@Model.Observation.Author">@Model.Observation.Author</a></strong>: @Model.Observation.Message
     <small>(@Model.Observation.Timestamp)</small>
 </p>
 
@@ -12,7 +13,8 @@
 {
     <img src="@Model.Observation.PicturePath"
          alt="Observation picture"
-         style="max-width: 500px;" />
+         style="max-width: 500px;"
+         class="observationImg" />
 
     <p>License: @Model.Observation.PictureLicense</p>
 }
@@ -40,20 +42,29 @@
         </button>
     </form>
 }
+</div>
 
+<div class="about-me">
 <h3>Proposals</h3>
 
 @if (Model.Proposals.Count == 0)
 {
-    <p>No proposals yet.</p>
+    <em>No proposals yet.</em>
 }
-
-@foreach (var proposal in Model.Proposals)
+else
 {
-    <p>
-        <strong>@proposal.Author</strong> proposed the taxon: => @proposal.TaxonName
-        <small>(@proposal.Timestamp)</small>
-    </p>
+    <ul class="proposals">
+        @foreach (var proposal in Model.Proposals)
+        {
+            <li class="about-me-section">
+                <strong>
+                    <a href="/@proposal.Author">@proposal.Author</a>
+                </strong>
+                <p>Proposed the taxon: @proposal.TaxonName</p>
+                <small>@proposal.Timestamp</small>
+            </li>
+        }
+    </ul>
 }
 
 @if (User.Identity?.IsAuthenticated == true)
@@ -75,20 +86,29 @@
         <button type="submit">Submit proposal</button>
     </form>
 }
+</div>
 
+<div class="about-me">
 <h3>Comments</h3>
 
 @if (Model.Comments.Count == 0)
 {
-    <p>No comments yet.</p>
+    <em>No comments yet.</em>
 }
-
-@foreach (var comment in Model.Comments)
+else
 {
-    <p>
-        <strong>@comment.Author</strong>: @comment.Message
-        <small>(@comment.Timestamp)</small>
-    </p>
+    <ul class="comments">
+        @foreach (var comment in Model.Comments)
+        {
+            <li class="about-me-section">
+                <strong>
+                    <a href="/@comment.Author">@comment.Author</a>
+                </strong>
+                <p>@comment.Message</p>
+                <small>@comment.Timestamp</small>
+            </li>
+        }
+    </ul>
 }
 @if (User.Identity?.IsAuthenticated == true)
 {
@@ -101,3 +121,4 @@
         <button type="submit">Submit comment</button>
     </form>
 }
+</div>
