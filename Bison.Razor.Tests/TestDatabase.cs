@@ -45,6 +45,8 @@ public class TestDatabase : IDisposable
                     Taxon = taxon
                 });
             context.SaveChanges();
+
+
         }
     }
 
@@ -54,5 +56,51 @@ public class TestDatabase : IDisposable
         {
             File.Delete(DbPath);
         }
+    }
+
+    public int GetObservationId(string text)
+    {
+        using var context = new BisonDBContext(
+            new DbContextOptionsBuilder<BisonDBContext>()
+                .UseSqlite($"Data Source={DbPath}")
+                .Options);
+
+        return context.Observations
+            .Where(o => o.Text == text)
+            .Select(o => o.PostId)
+            .Single();
+    }
+
+    public void AddCommentAndProposal()
+    {
+        using var context = new BisonDBContext(
+            new DbContextOptionsBuilder<BisonDBContext>()
+                .UseSqlite($"Data Source={DbPath}")
+                .Options);
+
+        var observation = context.Observations
+            .First(o => o.Text == "A big gray bird in a pond at DR byen");
+
+        var author = context.Authors.First(a => a.Name == "Paul");
+        var taxon = context.Taxa.First();
+
+        context.Comments.Add(new Comment
+        {
+            Text = "Beautiful bird!",
+            TimeStamp = DateTime.Now,
+            Author = author,
+            Observation = observation
+        });
+
+        context.Proposals.Add(new Proposal
+        {
+            Text = "Heron identification",
+            TimeStamp = DateTime.Now,
+            Author = author,
+            Observation = observation,
+            Taxon = taxon
+        });
+
+        context.SaveChanges();
     }
 }
