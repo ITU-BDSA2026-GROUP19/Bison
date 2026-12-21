@@ -8,19 +8,21 @@
 </head>
 <body>
     <div class="page">
-        <h1><img src="/images/icon1.png" alt="Icon1"/>Bison</h1>
+        <header>
+            <h1><img src="/images/icon1.png" alt="Icon1"/>Bison</h1>
+        </header>
 
-        <div class="navigation">
+        <nav class="navigation">
             @await Html.PartialAsync("_LoginPartial")
-        </div>
+        </nav>
 
-        <div class="body">
+        <main class="body">
             @RenderBody()
-        </div>
+        </main>
 
-        <div class="footer">
+        <footer class="footer">
             Bison &mdash; An ASP.NET Application
-        </div>
+        </footer>
     </div>
     @await RenderSectionAsync("Scripts", required: false)
 </body>

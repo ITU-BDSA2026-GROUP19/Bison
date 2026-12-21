@@ -114,7 +114,7 @@ div.page div.body {
 
 div.page div.footer {
   background: #eee;
-  color: #888;
+  color: #595959;
   padding: 5px 10px;
   font-size: 12px;
 }
@@ -269,7 +269,7 @@ form * {
 }
 
 button {
-    background-color: #cc6e6e;
+    background-color: #571010;
     border: none;
     color: white;
     padding: 8px 16px;
