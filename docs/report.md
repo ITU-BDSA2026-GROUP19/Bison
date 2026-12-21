@@ -9,6 +9,7 @@ author:
   - "Katharina Kanthanulit Andersen - katha@itu.dk - kathaaa"
 ---
 
+
 ## 1 Design and Architecture of Bison
 
 ### 1.1 Domain model
@@ -227,6 +228,20 @@ GitHub login is an optional authentication method. To enable it locally, a devel
 The local OAuth application must use https://localhost:7102/signin-github as its authorization callback URL. The credentials are stored outside the repository and are not required for normal email/password authentication.
 
 ### 2.4 How to run test suite locally
+To run the tests locally, the same prerequisites are needed as in 2.3 (Git, and .NET 8 SDK).
+Nothing else is needed, because the tests create their own databases.
+
+Run these two commands in the terminal of the repository root:
+
+```
+dotnet restore 
+Bison.Razor.Tests/Bison.Razor.Tests.csproj
+```
+
+```
+dotnet test 
+Bison.Razor.Tests/Bison.Razor.Tests.csproj
+```
 
 The automated test suite is located in the Bison.Razor.Tests project. It contains unit tests, repository tests, integration tests and browser-based end-to-end tests.
 

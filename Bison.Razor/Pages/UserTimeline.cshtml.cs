@@ -7,6 +7,9 @@ using System.Security.Claims;
 
 namespace Bison.Razor.Pages;
 
+/// Page model for a single author's timeline at "/{author}". The route value
+/// is the author's name, not their email. Fixed routes such as /About and
+/// /Achievement take priority over this route.
 public class UserTimelineModel : PageModel
 {
     private readonly IObservationService _service;
@@ -14,6 +17,7 @@ public class UserTimelineModel : PageModel
 
     public int CurrentPage {get; set; }
 
+    // True when the logged-in user is looking at their own timeline. Only used to show the create form.
     public bool IsOwnTimeline { get; set; }
 
     [BindProperty]
@@ -68,6 +72,7 @@ public class UserTimelineModel : PageModel
         if (string.IsNullOrEmpty(authorEmail))
             return Forbid();
 
+        // Checked again on the server, since hiding the form in the view does not stop a manual POST.
         if (!await _service.IsAuthor(authorEmail, author))
             return Forbid();
 
@@ -91,6 +96,7 @@ public class UserTimelineModel : PageModel
         return RedirectToPage("/UserTimeline", new { author });
     }
 
+    /// Handles picture uploads from the _Observation partial on this page.
     public async Task<IActionResult> OnPostUploadPictureAsync(string author, int id, int page)
     {
         if (!User.Identity?.IsAuthenticated ?? true)

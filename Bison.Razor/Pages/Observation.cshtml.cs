@@ -7,6 +7,9 @@ using System.Security.Claims;
 
 namespace Bison.Razor.Pages;
 
+/// Page model for a single observation at "/ob/{id}". Shows the observation
+/// with its picture, proposals and comments, and handles new comments,
+/// proposals and picture uploads.
 public class ObservationModel : PageModel
 {
     private readonly IObservationService _service;
@@ -35,6 +38,7 @@ public class ObservationModel : PageModel
 
     public async Task<ActionResult> OnGet(int id)
     {
+        // No id in the URL, so go back to the front page.
         if (id == 0)
         {
             return Redirect("/");
@@ -42,6 +46,7 @@ public class ObservationModel : PageModel
 
         List<ObservationDetailsViewModel> found = await _service.GetObservationById(id);
 
+        // The service returns an empty list when no observation has this id.
         if (found.Count == 0)
         {
             return NotFound();
@@ -55,6 +60,7 @@ public class ObservationModel : PageModel
         return Page();
     }
 
+    /// Adds a comment to the observation. Matches asp-page-handler="CreateComment" in the view
     public async Task<IActionResult> OnPostCreateCommentAsync(int id)
     {
         if (!User.Identity?.IsAuthenticated ?? true)
@@ -83,6 +89,7 @@ public class ObservationModel : PageModel
         return RedirectToPage(new { id });
     }
 
+    /// Adds a taxon proposal to the observation. Matches asp-page-handler="CreateProposal" in the view.
     public async Task<IActionResult> OnPostCreateProposalAsync(int id)
     {
         if (!User.Identity?.IsAuthenticated ?? true)
@@ -111,6 +118,8 @@ public class ObservationModel : PageModel
         return RedirectToPage(new { id });
     }
 
+    /// Uploads a picture to the observation. Only the author of the observation
+    /// is allowed to do this. The service checks ownership and returns false otherwise.
     public async Task<IActionResult> OnPostUploadPictureAsync(int id)
     {
         if (!User.Identity?.IsAuthenticated ?? true)
