@@ -7,6 +7,9 @@ author:
   - "Jonas Pløhn - jplo@itu.dk - DrJOnez"
   - "Linus Jeppe Legarth Sandorff Schmidt - lijs@itu.dk - linus493"
   - "Katharina Kanthanulit Andersen - katha@itu.dk - kathaaa"
+header-includes:
+  - \usepackage{float}
+  - \floatplacement{figure}{H}
 ---
 
 
@@ -233,37 +236,27 @@ Nothing else is needed, because the tests create their own databases.
 
 Run these two commands in the terminal of the repository root:
 
-```
-dotnet restore 
-Bison.Razor.Tests/Bison.Razor.Tests.csproj
-```
+```bash
+dotnet restore Bison.Razor.Tests/Bison.Razor.Tests.csproj
 
-```
-dotnet test 
-Bison.Razor.Tests/Bison.Razor.Tests.csproj
+dotnet test Bison.Razor.Tests/Bison.Razor.Tests.csproj
 ```
 
 The automated test suite is located in the Bison.Razor.Tests project. It contains unit tests, repository tests, integration tests and browser-based end-to-end tests.
 
 Due to a compatibility issue between the .NET 8 SDK used by the project and the VS Code C# Dev Kit extension, the test suite should be executed from a regular external terminal rather than through VS Code.
 
-To execute the tests, navigate to the repository root and run:
-
-```bash
-dotnet test Bison.Razor.Tests
-```
-
 The test suite includes:
 
-Unit tests for taxon filtering and achievement functionality.
+- Unit tests for taxon filtering and achievement functionality.
 
-Repository tests verifying database persistence.
+- Repository tests verifying database persistence.
 
-Integration tests covering timelines and observation details.
+- Integration tests covering timelines and observation details.
 
-Playwright end-to-end tests that register a user, create an observation and verify that it is stored in the database with the correct author.
+- Playwright end-to-end tests that register a user, create an observation and verify that it is stored in the database with the correct author.
 
-Accessibility testing using axe-core within the Playwright test.
+- Accessibility testing using axe-core within the Playwright test.
 
 The Playwright test also verifies that an authenticated user can access the Achievements page. The accessibility scan checks the application for accessibility violations.
 
