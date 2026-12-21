@@ -26,6 +26,11 @@ public class AboutModel : PageModel
     public List<ProposalViewModel> Proposals { get; set; } = new();
     public int CurrentPage {get; set; }
     
+    [BindProperty]
+    public IFormFile? ImageFile { get; set; }
+
+    [BindProperty]
+    public string? PictureLicense { get; set; }
 
     public AboutModel(IObservationService service, 
         UserManager<IdentityUser> userManager, 
@@ -64,7 +69,29 @@ public class AboutModel : PageModel
 
         return Page();
     }
+        public async Task<IActionResult> OnPostUploadPictureAsync(int id)
+    {
+        if (ImageFile == null || string.IsNullOrEmpty(PictureLicense))
+        {
+            return RedirectToPage("/About");
+        }
 
+        var authorEmail = User.FindFirstValue(ClaimTypes.Email);
+
+        if (string.IsNullOrEmpty(authorEmail))
+        {
+            return Forbid();
+        }
+
+        bool success = await _service.AddPictureToObservationAsync(id, authorEmail, ImageFile, PictureLicense);
+
+        if (!success)
+        {
+            return BadRequest("Could not upload picture.");
+        }
+
+        return RedirectToPage("/About");
+    }
     /// Deletes the user's account. If keepObservations is true, observations are
     /// kept and moved to an anonymous "Deleted user" author. Otherwise all of the
     /// user's posts are deleted. Comments and proposals are deleted in both cases.

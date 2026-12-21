@@ -26,6 +26,8 @@ public interface IObservationService
     public Task ForgetAuthorAsync(string authorEmail, bool keepObservations);
 }
 
+/// Default implementation of IObservationService. Maps entities to view models
+/// and awards achievements when users create posts.
 public class ObservationService : IObservationService
 {
     private const int PageSize = 32;
