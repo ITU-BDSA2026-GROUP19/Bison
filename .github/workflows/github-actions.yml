@@ -28,5 +28,7 @@ jobs:
         run: dotnet restore Bison.Razor.Tests/Bison.Razor.Tests.csproj
       - name: Build
         run: dotnet build Bison.Razor.Tests/Bison.Razor.Tests.csproj --no-restore
+      - name: Install Playwright browsers
+        run: pwsh Bison.Razor.Tests/bin/Debug/net8.0/playwright.ps1 install --with-deps chromium
       - name: Test
         run: dotnet test Bison.Razor.Tests/Bison.Razor.Tests.csproj --no-build --verbosity normal

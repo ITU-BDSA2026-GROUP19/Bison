@@ -51,4 +51,18 @@ public class TimeLineTests
         Assert.DoesNotContain("A heron", responseContent);
         Assert.DoesNotContain("A big gray bird in a pond at DR byen", responseContent);
     }
+
+    [Fact]
+    public async Task UnauthenticatedUserCannotSeeObservationBox()
+    {
+        using var testDatabase = new TestDatabase();
+        using var appHelper = new RazorAppHelper(
+            Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", "Bison.Razor"),
+            testDatabase);
+
+        var responseContent = await appHelper.GetAsync("/Peter");
+
+        Assert.DoesNotContain("observationbox", responseContent);
+        Assert.DoesNotContain("Create Observation", responseContent);
+    }
 }

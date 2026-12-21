@@ -16,10 +16,12 @@
 
             <form method="post" enctype="multipart/form-data">
                 <p>
+                    <label asp-for="ObservationText">Observation</label>
                     <textarea asp-for="ObservationText" required></textarea>
                 </p>
 
                 <p>
+                    <label asp-for="NewObservationTaxonId">Select an animal</label>
                     <select asp-for="NewObservationTaxonId" required>
                         <option value="">Select an animal</option>
                         @foreach (var taxon in Model.Taxons)

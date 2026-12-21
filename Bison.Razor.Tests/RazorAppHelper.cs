@@ -38,7 +38,7 @@ public RazorAppHelper(string appPath, TestDatabase testDatabase)
     _process = new Process { StartInfo = startInfo };
     _process.Start();
 
-    _httpClient = new HttpClient
+    _httpClient = new HttpClient(new HttpClientHandler { AllowAutoRedirect = false })
     {
         BaseAddress = new Uri(baseUrl),
         Timeout = TimeSpan.FromSeconds(2)
@@ -124,5 +124,10 @@ public void Dispose()
         _process.Dispose();
         _httpClient.Dispose();
     }
+}
+
+public async Task<HttpResponseMessage> GetResponseAsync(string url)
+{
+    return await _httpClient.GetAsync(url);
 }
 }

@@ -1,9 +1,13 @@
-# Bison Project Report
-### ITU BDSA 2026 Group 19
-
-Yunus Sammi Nielsen yuni@itu.dk github: HamDerY2
-
-Johannes Christian Eriksen Lauterbach chjl@itu.dk github: Johannes704
+---
+title: "Bison Project Report"
+subtitle: "ITU BDSA 2026 Group 19"
+author:
+  - "Yunus Sammi Nielsen - yuni@itu.dk - HamDerY2"
+  - "Johannes Christian Eriksen Lauterbach - chjl@itu.dk - Johannes704"
+  - "Jonas Pløhn - jplo@itu.dk - DrJOnez"
+  - "Linus Jeppe Legarth Sandorff Schmidt - lijs@itu.dk - linus493"
+  - "Katharina Kanthanulit Andersen - katha@itu.dk - kathaaa"
+---
 
 
 ## 1 Design and Architecture of Bison
@@ -23,6 +27,8 @@ The Achievement entity represents rewards that authors can earn through their ac
 Bison also uses ASP.NET Core Identity for authentication. The application uses Identity users for account management, while the domain model contains the Author entity for author-related information.
 
 ### 1.2 Architecture — In the small
+
+![Bison Architecture in the Small](diagrams/Architecture%20Diagram.pdf)
 
 Bison is organized into three projects following an Onion-inspired architecture: Bison.Core, Bison.Infrastructure and Bison.Razor. Each project has a separate responsibility.
 
@@ -59,6 +65,8 @@ The application is published from the Bison.Razor project. During the build and 
 Users access Bison through a web browser over HTTPS. The deployed application uses SQLite for data persistence, with the database file stored at the location specified by the BISONDBPATH environment variable.
 
 ### 1.4 User activities
+
+![Bison User Activity Diagram](diagrams/User%20Activity%20Diagram.pdf)
 
 Bison supports both unauthenticated visitors and authenticated users. The available functionality depends on whether the user is logged in.
 
@@ -120,7 +128,8 @@ The feature also includes an authenticated Razor Page at /Achievement. Its page 
 
 #### Development and testing
 
-The database schema was updated through an Entity Framework Core migration. The feature was manually tested by triggering each achievement condition, verifying Completionist and checking that duplicate achievements were not awarded.
+The database schema was updated through an Entity Framework Core migration. 
+The feature was manually tested by triggering each achievement condition, verifying Completionist and checking that duplicate achievements were not awarded. In addition, six automated service tests were implemented to verify achievement awarding, duplicate prevention, unknown achievements, Completionist and retrieval of earned and locked achievements. The Playwright end-to-end test also verifies that an authenticated user can access the Achievements page.
 
 ## 2 Process
 ### 2.1 Build, test, release, and deployment
@@ -148,6 +157,8 @@ The deploy job runs after the build job has completed successfully. It downloads
 Separating the build and deployment jobs ensures that only successfully published application output is passed to the deployment stage.
 
 ### 2.2 Team work
+
+![Team Workflow Diagram](diagrams/Team%20Workflow%20Diagram.pdf)
 
 The team used GitHub Projects to organize and track development tasks. Work was divided into issues covering weekly assignments, user stories, new features, deployment and code improvements. Issues were assigned to team members and tracked through the project board.
 
@@ -232,8 +243,32 @@ dotnet test
 Bison.Razor.Tests/Bison.Razor.Tests.csproj
 ```
 
-It is crucial that port 5274 is free since the integration tests start the app on that port.
-The tests will fail if port 5247 is occupied by someting else, such as another copy running Bison.
+The automated test suite is located in the Bison.Razor.Tests project. It contains unit tests, repository tests, integration tests and browser-based end-to-end tests.
+
+Due to a compatibility issue between the .NET 8 SDK used by the project and the VS Code C# Dev Kit extension, the test suite should be executed from a regular external terminal rather than through VS Code.
+
+To execute the tests, navigate to the repository root and run:
+
+```bash
+dotnet test Bison.Razor.Tests
+```
+
+The test suite includes:
+
+Unit tests for taxon filtering and achievement functionality.
+
+Repository tests verifying database persistence.
+
+Integration tests covering timelines and observation details.
+
+Playwright end-to-end tests that register a user, create an observation and verify that it is stored in the database with the correct author.
+
+Accessibility testing using axe-core within the Playwright test.
+
+The Playwright test also verifies that an authenticated user can access the Achievements page. The accessibility scan checks the application for accessibility violations.
+
+The test suite currently contains 22 automated tests.
+
 ## 3 Ethics
 ### 3.1 License
 
