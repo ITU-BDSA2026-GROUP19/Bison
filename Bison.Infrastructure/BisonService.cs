@@ -3,6 +3,9 @@ using Microsoft.AspNetCore.Http;
 
 namespace Bison.Infrastructure;
 
+/// Service layer between the Razor pages and the repository. Pages call this
+/// interface instead of the repository directly, and get view models back
+/// instead of entities. Page numbers start at 1.
 public interface IObservationService
 {
     public Task<List<ObservationViewModel>> GetObservations(int page);
