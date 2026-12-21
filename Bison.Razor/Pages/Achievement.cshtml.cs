@@ -7,6 +7,8 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace Bison.Razor.Pages;
 
+/// Page model for the achievements page. Loads all achievements and marks
+/// which ones the logged-in user has earned.
 [Authorize]
 public class AchievementsModel : PageModel
 {
