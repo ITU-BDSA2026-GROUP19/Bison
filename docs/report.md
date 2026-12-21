@@ -1,7 +1,7 @@
 # Bison Project Report
 ### ITU BDSA 2026 Group 19
 Yunus Sammi Nielsen yuni@itu.dk github: HamDerY2
-
+Johannes Christian Eriksen Lauterbach chjl@itu.dk github Johannes704
 ## 1 Design and Architecture of Bison
 
 ### 1.1 Domain model
@@ -213,7 +213,21 @@ GitHub login is an optional authentication method. To enable it locally, a devel
 The local OAuth application must use https://localhost:7102/signin-github as its authorization callback URL. The credentials are stored outside the repository and are not required for normal email/password authentication.
 
 ### 2.4 How to run test suite locally
+To run the tests locally, the same prerequisites are needed as in 2.3 (Git, and .NET 8 SDK).
+Nothing else is needed, because the tests create their own databases.
 
+Run these two commands in the terminal of the repository root.
+
+```
+dotnet restore Bison.Razor.Tests/Bison.Razor.Tests.csproj
+```
+
+```
+dotnet test Bison.Razor.Tests/Bison.Razor.Tests.csproj
+```
+
+It is crucial that port 5274 is free since the integration tests start the app on that port.
+The tests will fail if port 5247 is occupied by someting else, such as another copy running Bison.
 ## 3 Ethics
 ### 3.1 License
 
