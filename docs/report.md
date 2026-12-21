@@ -1,7 +1,11 @@
 # Bison Project Report
 ### ITU BDSA 2026 Group 19
-Yunus Sammi Nielsen yuni@itu.dk github: HamDerY2.
-Johannes Christian Eriksen Lauterbach chjl@itu.dk github Johannes704.
+
+Yunus Sammi Nielsen yuni@itu.dk github: HamDerY2
+
+Johannes Christian Eriksen Lauterbach chjl@itu.dk github Johannes704
+
+
 ## 1 Design and Architecture of Bison
 
 ### 1.1 Domain model
