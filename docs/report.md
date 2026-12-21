@@ -3,7 +3,7 @@
 
 Yunus Sammi Nielsen yuni@itu.dk github: HamDerY2
 
-Johannes Christian Eriksen Lauterbach chjl@itu.dk github Johannes704
+Johannes Christian Eriksen Lauterbach chjl@itu.dk github: Johannes704
 
 
 ## 1 Design and Architecture of Bison
@@ -220,14 +220,16 @@ The local OAuth application must use https://localhost:7102/signin-github as its
 To run the tests locally, the same prerequisites are needed as in 2.3 (Git, and .NET 8 SDK).
 Nothing else is needed, because the tests create their own databases.
 
-Run these two commands in the terminal of the repository root.
+Run these two commands in the terminal of the repository root:
 
 ```
-dotnet restore Bison.Razor.Tests/Bison.Razor.Tests.csproj
+dotnet restore 
+Bison.Razor.Tests/Bison.Razor.Tests.csproj
 ```
 
 ```
-dotnet test Bison.Razor.Tests/Bison.Razor.Tests.csproj
+dotnet test 
+Bison.Razor.Tests/Bison.Razor.Tests.csproj
 ```
 
 It is crucial that port 5274 is free since the integration tests start the app on that port.
